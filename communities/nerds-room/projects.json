@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Your Companion Judge",
+    "tagline": "AI hackathon judging companion with GitHub commit forensics, BYOK AI scoring, and Cognee cross-repo memory.",
+    "repoUrl": "https://github.com/Nerds-Room/your-companion-judge",
+    "demoUrl": "https://github.com/Nerds-Room/your-companion-judge",
+    "category": "AI",
+    "stack": ["Next.js", "TypeScript", "Cognee", "FastAPI"],
+    "license": "MIT",
+    "hackathon": "NWoC '27",
+    "team": ["aditya-texting"],
+    "needsContributors": true
+  },
+  {
+    "name": "IndicDocs",
+    "tagline": "One-click open-source README.md translator for 12+ Indian languages built on AI4Bharat IndicTrans2.",
+    "repoUrl": "https://github.com/Nerds-Room/indic-docs",
+    "demoUrl": "https://github.com/Nerds-Room/indic-docs",
+    "category": "Public Welfare",
+    "stack": ["Next.js", "TypeScript", "GitHub Action", "IndicTrans2"],
+    "license": "MIT",
+    "hackathon": "NWoC '27",
+    "team": ["aditya-texting"],
+    "needsContributors": true
+  },
+  {
+    "name": "NWoC '27 Ops Hub",
+    "tagline": "Automated 15-day open-source sprint control plane with live leaderboard, badges, and plain-English tracker.",
+    "repoUrl": "https://github.com/Nerds-Room/nwoc-2027",
+    "demoUrl": "https://www.nerdsroom.org",
+    "category": "DevTools",
+    "stack": ["GitHub Actions", "Node.js", "Markdown"],
+    "license": "MIT",
+    "hackathon": "NWoC '27",
+    "team": ["aditya-texting"],
+    "needsContributors": true
+  }
+]

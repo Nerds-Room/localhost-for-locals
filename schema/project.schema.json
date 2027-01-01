@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "localhost-for-locals Project Entry",
+  "type": "object",
+  "required": ["name", "tagline", "repoUrl", "category", "stack", "license"],
+  "properties": {
+    "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+    "tagline": { "type": "string", "minLength": 5, "maxLength": 140 },
+    "repoUrl": { "type": "string", "pattern": "^https://github\\.com/[^/]+/[^/]+/?$" },
+    "demoUrl": { "type": "string" },
+    "category": {
+      "type": "string",
+      "enum": ["AI", "Public Welfare", "Web", "Mobile", "DevTools", "Data"]
+    },
+    "stack": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "license": { "type": "string", "enum": ["MIT", "Apache-2.0", "BSD-3-Clause"] },
+    "hackathon": { "type": "string" },
+    "team": { "type": "array", "items": { "type": "string" } },
+    "needsContributors": { "type": "boolean" }
+  }
+}
