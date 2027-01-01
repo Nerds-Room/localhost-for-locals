@@ -11,8 +11,40 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Validate communities, licenses, blocklist & build directory.json
         run: node scripts/build-directory.mjs
+      - name: Anti-squatting check on existing communities (PRs)
+        if: github.event_name == 'pull_request'
+        env:
+          PR_AUTHOR: ${{ github.actor }}
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const { execSync } = require("node:child_process");
+            const actor = (process.env.PR_AUTHOR || "").toLowerCase();
+            const admins = new Set(["aditya-texting", "nerds-room"]);
+            if (admins.has(actor)) process.exit(0);
+            const changed = execSync("git diff --name-only origin/main...HEAD", { encoding: "utf8" })
+              .split(/\r?\n/)
+              .filter((f) => f.startsWith("communities/"));
+            for (const file of changed) {
+              const slug = file.split("/")[1];
+              const commPath = `communities/${slug}/community.json`;
+              const existsOnMain = (() => {
+                try { execSync(`git cat-file -e origin/main:${commPath}`); return true; } catch { return false; }
+              })();
+              if (existsOnMain) {
+                const mainComm = JSON.parse(execSync(`git show origin/main:${commPath}`, { encoding: "utf8" }));
+                const maintainer = String(mainComm.maintainer || "").toLowerCase();
+                if (maintainer && actor !== maintainer) {
+                  console.error(`Blocked: @${actor} cannot modify existing community "${slug}" (owned by @${maintainer}).`);
+                  process.exit(1);
+                }
+              }
+            }
+          '
